@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Medical Report Ready</title>
+    <style>
+        body {
+            font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #1e293b;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+        }
+        .header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .content {
+            padding: 40px 30px;
+            line-height: 1.6;
+        }
+        .report-card {
+            background-color: #0f172a;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #334155;
+            margin: 25px 0;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #1e293b;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .label {
+            color: #94a3b8;
+            font-weight: 500;
+        }
+        .value {
+            color: #ffffff;
+            font-weight: 600;
+            text-align: right;
+        }
+        .badge {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 14px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            display: inline-block;
+        }
+        .footer {
+            background-color: #0f172a;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            border-top: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Clinical Intakes Pipeline</h1>
+        </div>
+        <div class="content">
+            <h2 style="color: #ffffff; margin-top: 0; font-weight: 600; font-size: 20px;">Translation Report Completed</h2>
+            <p>The patient symptom input has been processed and validated. The structured medical details are ready for clinical review.</p>
+            
+            <div class="report-card">
+                <div class="detail-row">
+                    <span class="label">Patient ID</span>
+                    <span class="value">{{ patient_id }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Fidelity Confidence</span>
+                    <span class="value"><span class="badge">{{ (fidelity_score | float * 100) | int }}%</span></span>
+                </div>
+                <div class="detail-row" style="flex-direction: column; text-align: left;">
+                    <span class="label" style="margin-bottom: 8px;">Extracted Symptom (English)</span>
+                    <span class="value" style="text-align: left; color: #38bdf8; font-size: 18px;">{{ symptom_english }}</span>
+                </div>
+            </div>
+            
+            <p>Please log in to the EMR dashboard to integrate this intake into the patient's record.</p>
+        </div>
+        <div class="footer">
+            &copy; 2026 Cross-Lingual Med. Confidential Clinical Record.<br>
+            Please protect patient PHI in accordance with HIPAA regulations.
+        </div>
+    </div>
+</body>
+</html>

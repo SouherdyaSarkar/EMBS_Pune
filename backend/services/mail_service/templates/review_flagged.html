@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Clinical Translation Review Flagged</title>
+    <style>
+        body {
+            font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #1e293b;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+        }
+        .header {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .content {
+            padding: 40px 30px;
+            line-height: 1.6;
+        }
+        .report-card {
+            background-color: #0f172a;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #334155;
+            margin: 25px 0;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #1e293b;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .label {
+            color: #94a3b8;
+            font-weight: 500;
+        }
+        .value {
+            color: #ffffff;
+            font-weight: 600;
+            text-align: right;
+        }
+        .flag-box {
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+        .flag-title {
+            color: #fca5a5;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        .flag-list {
+            margin: 0;
+            padding-left: 20px;
+            color: #f87171;
+        }
+        .footer {
+            background-color: #0f172a;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            border-top: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Clinical Intakes Pipeline</h1>
+        </div>
+        <div class="content">
+            <h2 style="color: #ffffff; margin-top: 0; font-weight: 600; font-size: 20px;">Review Required: Low Fidelity</h2>
+            <p>An incoming patient symptom translation did not meet the required fidelity threshold. Clinical QA validation is required before saving to the EMR.</p>
+            
+            <div class="report-card">
+                <div class="detail-row">
+                    <span class="label">Patient ID</span>
+                    <span class="value">{{ patient_id }}</span>
+                </div>
+                <div class="detail-row" style="flex-direction: column; text-align: left;">
+                    <span class="label" style="margin-bottom: 8px;">Original Intake Text</span>
+                    <span class="value" style="text-align: left; color: #e2e8f0; font-style: italic; font-weight: normal;">"{{ original_text }}"</span>
+                </div>
+                
+                <div class="flag-box">
+                    <div class="flag-title">Validation Issues Found:</div>
+                    <ul class="flag-list">
+                        {% for flag in flags %}
+                            <li>{{ flag }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            
+            <p>Please log in to the translation queue to perform a manual review and update the mappings.</p>
+        </div>
+        <div class="footer">
+            &copy; 2026 Cross-Lingual Med. Confidential Clinical Record.<br>
+            Please protect patient PHI in accordance with HIPAA regulations.
+        </div>
+    </div>
+</body>
+</html>

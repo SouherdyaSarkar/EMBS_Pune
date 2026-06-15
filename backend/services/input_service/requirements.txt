@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+python-dotenv
+
+# Production ML dependencies (uncomment to install for production ML capabilities)
+# openai-whisper
+# indic-nlp-library
+# indicxlit
+# fasttext

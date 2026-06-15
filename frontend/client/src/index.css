@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+/* Clinical Minimalism with Empathetic Warmth */
+/* Medical Triage Chatbot Global Styles */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Clinical Medical Blues - Professional & Trustworthy */
+  --primary: oklch(0.456 0.194 259.815);
+  /* #1E40AF - Deep medical blue */
+  --primary-foreground: oklch(0.98 0.001 286.375);
+  /* #F0F9FF - Almost white */
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  /* #0EA5E9 - Warm accent blue */
+  --sidebar-primary-foreground: oklch(0.98 0.001 286.375);
+
+  /* Chart colors - Medical data visualization */
+  --chart-1: oklch(0.488 0.243 264.376);
+  /* Accent blue */
+  --chart-2: oklch(0.456 0.194 259.815);
+  /* Primary blue */
+  --chart-3: oklch(0.4 0.15 260);
+  /* Deeper blue */
+  --chart-4: oklch(0.35 0.12 260);
+  /* Dark blue */
+  --chart-5: oklch(0.3 0.1 260);
+  /* Darkest blue */
+
+  --radius: 0.5rem;
+  /* Subtle rounding - clinical, not playful */
+
+  /* Neutral palette - Soft grays for calm, accessible interface */
+  --background: oklch(0.99 0 0);
+  /* #FFFFFF - Crisp white */
+  --foreground: oklch(0.235 0.015 65);
+  /* #1E293B - Deep gray for text */
+  --card: oklch(0.98 0.001 286.375);
+  /* #F8FAFC - Soft gray background */
+  --card-foreground: oklch(0.235 0.015 65);
+  /* Deep gray text */
+  --popover: oklch(0.99 0 0);
+  /* White popover */
+  --popover-foreground: oklch(0.235 0.015 65);
+
+  /* Secondary & Muted - Subtle, clinical grays */
+  --secondary: oklch(0.94 0.002 286.375);
+  /* #E2E8F0 - Light gray */
+  --secondary-foreground: oklch(0.4 0.015 65);
+  /* #475569 - Medium gray */
+  --muted: oklch(0.94 0.002 286.375);
+  /* Light gray */
+  --muted-foreground: oklch(0.552 0.016 285.938);
+  /* #64748B - Muted text */
+
+  /* Accent - Warm blue for interactive states */
+  --accent: oklch(0.488 0.243 264.376);
+  /* #0EA5E9 - Accent blue */
+  --accent-foreground: oklch(0.99 0 0);
+  /* White text on accent */
+
+  /* Destructive - Medical warning red (used sparingly) */
+  --destructive: oklch(0.577 0.245 27.325);
+  /* #DC2626 - Warning red */
+  --destructive-foreground: oklch(0.985 0 0);
+
+  /* Borders & Inputs - Subtle, clinical */
+  --border: oklch(0.92 0.004 286.32);
+  /* #E2E8F0 - Light gray border */
+  --input: oklch(0.92 0.004 286.32);
+  /* Light gray input */
+  --ring: oklch(0.488 0.243 264.376);
+  /* Accent blue focus ring */
+
+  /* Sidebar - Clean, professional */
+  --sidebar: oklch(0.99 0 0);
+  /* White sidebar */
+  --sidebar-foreground: oklch(0.235 0.015 65);
+  /* Deep gray text */
+  --sidebar-accent: oklch(0.488 0.243 264.376);
+  /* Accent blue */
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  /* White text */
+  --sidebar-border: oklch(0.92 0.004 286.32);
+  /* Light gray border */
+  --sidebar-ring: oklch(0.488 0.243 264.376);
+}
+
+.dark {
+  /* Dark mode not used for medical interface - light theme only for clinical clarity */
+  /* Keeping light theme as default for accessibility and medical standards */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    @apply text-3xl md:text-4xl;
+  }
+
+  h2 {
+    @apply text-2xl md:text-3xl;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  /* Clinical input styling */
+  input,
+  textarea,
+  select {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+@layer components {
+
+  /**
+   * Custom container utility that centers content and adds responsive padding.
+   * Clinical Minimalism: Breathing whitespace and clear content hierarchy.
+   */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* Medical Disclaimer Badge - Prominent, accessible */
+  .medical-disclaimer {
+    @apply bg-red-50 border border-red-200 rounded-lg p-4 text-sm text-red-900;
+    font-weight: 500;
+  }
+
+  /* Clinical Button - Snappy, responsive */
+  .btn-clinical {
+    @apply transition-all duration-150 ease-out;
+  }
+
+  .btn-clinical:active {
+    @apply scale-95;
+  }
+
+  /* Voice Input Button - Prominent, distinctive */
+  .btn-voice {
+    @apply relative w-14 h-14 rounded-full bg-primary text-white shadow-lg hover:shadow-xl transition-all duration-200 ease-out;
+  }
+
+  .btn-voice:active {
+    @apply scale-95;
+  }
+
+  .btn-voice.listening {
+    @apply animate-pulse;
+  }
+
+  /* Chat bubble styling - Clinical, clean */
+  .chat-bubble {
+    @apply rounded-lg px-4 py-3 max-w-xs md:max-w-md lg:max-w-lg;
+  }
+
+  .chat-bubble-user {
+    @apply bg-primary text-white;
+  }
+
+  .chat-bubble-ai {
+    @apply bg-card text-foreground border border-border;
+  }
+
+  /* Breathing zones - Prevent cognitive overload */
+  .breathing-zone {
+    @apply space-y-6 md:space-y-8;
+  }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Welcome to Cross-Lingual Med</title>
+    <style>
+        body {
+            font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #1e293b;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+        }
+        .header {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+        }
+        .content {
+            padding: 40px 30px;
+            line-height: 1.6;
+        }
+        .greeting {
+            font-size: 20px;
+            color: #ffffff;
+            margin-top: 0;
+            font-weight: 600;
+        }
+        .button-container {
+            text-align: center;
+            margin: 35px 0 15px;
+        }
+        .btn {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: inline-block;
+            box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.4);
+            transition: all 0.2s ease;
+        }
+        .footer {
+            background-color: #0f172a;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            border-top: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Cross-Lingual Med</h1>
+        </div>
+        <div class="content">
+            <p class="greeting">Hello, {{ user_name }}!</p>
+            <p>Welcome to <strong>Cross-Lingual Med</strong>, the state-of-the-art medical symptom fidelity and translation service. Your account is now active and ready to process patient intakes across 15+ languages.</p>
+            <p>Get started by accessing your dashboard to run translations, view semantic fidelity scores, and manage clinical cases.</p>
+            <div class="button-container">
+                <a href="{{ login_url }}" class="btn">Launch Portal</a>
+            </div>
+        </div>
+        <div class="footer">
+            &copy; 2026 Cross-Lingual Med. All rights reserved.<br>
+            Automated system notification. Please do not reply directly.
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+requests
+python-dotenv
+openai
+
+# Production ML / validation dependencies (uncomment to run local NER and cross-validation)
+# transformers
+# sentence-transformers
+# sacrebleu

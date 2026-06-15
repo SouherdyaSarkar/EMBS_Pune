@@ -1,0 +1,10 @@
+services/input_service/__pycache__
+services/llm_service/__pycache__
+services/mail_service/__pycache__
+shared/__pycache__
+
+services/input_service/.env.example
+services/llm_service/.env.example
+services/mail_service/.env.example
+
+medenv
